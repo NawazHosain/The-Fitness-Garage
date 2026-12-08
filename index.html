@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090B">
+  <meta name="description" content="The Fitness Garage, Zeromile Chowk, Bhagalpur. Serious training, expert guidance and membership plans. Book your free 3-day trial today.">
+  <title>The Fitness Garage | Bhagalpur</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            garage: {
+              black: '#09090B',
+              card: '#141417',
+              yellow: '#FACC15',
+              red: '#EF4444'
+            }
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #09090B;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #FACC15;
+      color: #09090B;
+    }
+
+    .heading {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .glass {
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(9,9,11,.97) 0%, rgba(9,9,11,.78) 48%, rgba(9,9,11,.35) 100%),
+        linear-gradient(0deg, #09090B 0%, transparent 35%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .section-image {
+      background:
+        linear-gradient(rgba(9,9,11,.45), rgba(9,9,11,.85)),
+        url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .yellow-button {
+      background: #FACC15;
+      color: #09090B;
+      font-weight: 800;
+      transition: .25s ease;
+    }
+
+    .yellow-button:hover {
+      background: #FFE45C;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(250,204,21,.18);
+    }
+
+    .outline-button {
+      border: 1px solid rgba(255,255,255,.35);
+      transition: .25s ease;
+    }
+
+    .outline-button:hover {
+      border-color: #FACC15;
+      color: #FACC15;
+    }
+
+    .plan-card {
+      background: linear-gradient(145deg, #19191D, #111114);
+      border: 1px solid #29292F;
+      transition: .3s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-7px);
+      border-color: #FACC15;
+    }
+
+    .popular {
+      border: 2px solid #FACC15;
+      box-shadow: 0 0 35px rgba(250,204,21,.08);
+    }
+
+    .feature-card {
+      background: #141417;
+      border: 1px solid #27272A;
+      transition: .25s ease;
+    }
+
+    .feature-card:hover {
+      border-color: #FACC15;
+      transform: translateY(-4px);
+    }
+
+    .input-field {
+      width: 100%;
+      background: #09090B;
+      border: 1px solid #35353B;
+      color: white;
+      border-radius: 9px;
+      padding: 13px 14px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .input-field:focus {
+      border-color: #FACC15;
+      box-shadow: 0 0 0 2px rgba(250,204,21,.1);
+    }
+
+    .input-field option {
+      background: #141417;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      z-index: 60;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 25px rgba(37,211,102,.35);
+      transition: .2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .yellow-line {
+      width: 48px;
+      height: 4px;
+      background: #FACC15;
+    }
+
+    .stat {
+      border-left: 2px solid #FACC15;
+      padding-left: 15px;
+    }
+
+    .calculator-result {
+      display: none;
+    }
+
+    .calculator-result.show {
+      display: block;
+      animation: appear .35s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        background-position: 62% center;
+      }
+
+      .hero-content {
+        padding-top: 145px;
+        padding-bottom: 110px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="glass fixed top-0 left-0 w-full z-50">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
+
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-1.5 h-10 bg-yellow-400 rounded-full"></div>
+        <div>
+          <div class="heading text-xl sm:text-2xl font-bold tracking-wide leading-none">
+            THE FITNESS <span class="text-yellow-400">GARAGE</span>
+          </div>
+          <div class="text-[9px] tracking-[3px] text-gray-400 mt-1">BUILT NOT GIVEN</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-gray-300">
+        <a href="#plans" class="hover:text-yellow-400 transition">Plans</a>
+        <a href="#trial" class="hover:text-yellow-400 transition">Free Trial</a>
+        <a href="#calculator" class="hover:text-yellow-400 transition">BMI Calculator</a>
+        <a href="#location" class="hover:text-yellow-400 transition">Location</a>
+      </div>
+
+      <div class="hidden lg:block">
+        <a href="#plans" class="yellow-button px-6 py-3 rounded-md text-sm">
+          JOIN NOW →
+        </a>
+      </div>
+
+      <button id="menuBtn" class="lg:hidden text-white text-3xl" aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu flex-col gap-5 px-6 py-6 bg-[#141417] border-t border-white/10 lg:hidden">
+      <a href="#plans" class="mobile-link text-gray-200">Membership Plans</a>
+      <a href="#trial" class="mobile-link text-gray-200">Free Trial</a>
+      <a href="#calculator" class="mobile-link text-gray-200">BMI Calculator</a>
+      <a href="#location" class="mobile-link text-gray-200">Location</a>
+      <a href="#plans" class="yellow-button text-center py-3 rounded-md">JOIN NOW →</a>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section id="home" class="hero min-h-[730px] md:min-h-[780px] flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-5 lg:px-8 hero-content">
+
+      <div class="max-w-3xl">
+
+        <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold mb-7">
+          📍 Zeromile Chowk, In Front of Kali Mandir, Bhagalpur
+        </div>
+
+        <p class="text-yellow-400 font-bold tracking-[4px] text-xs sm:text-sm mb-4">
+          NO EXCUSES. JUST RESULTS.
+        </p>
+
+        <h1 class="heading text-5xl sm:text-6xl md:text-8xl font-bold leading-[1.05] mb-6">
+          FORGE YOUR<br>
+          STRONGEST <span class="text-yellow-400">SELF.</span>
+        </h1>
+
+        <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-8 max-w-xl mb-9">
+          Heavy weights, serious discipline, and result-driven coaching at Zeromile Chowk's premier fitness destination.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#trial" class="yellow-button text-center px-7 py-4 rounded-md text-sm">
+            CLAIM FREE 3-DAY TRIAL →
+          </a>
+
+          <a href="#plans" class="outline-button text-center px-7 py-4 rounded-md text-sm font-bold">
+            VIEW MEMBERSHIP PLANS
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-7 mt-14 max-w-md">
+          <div class="stat">
+            <p class="heading text-2xl sm:text-3xl text-yellow-400">STAY STRONG</p>
+            <p class="text-xs text-gray-400 mt-1">Train with purpose</p>
+          </div>
+          <div class="stat">
+            <p class="heading text-2xl sm:text-3xl text-yellow-400">LEVEL UP</p>
+            <p class="text-xs text-gray-400 mt-1">Every single day</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MEMBERSHIP PLANS -->
+  <section id="plans" class="py-24 px-5">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-14">
+        <div class="yellow-line mx-auto mb-5"></div>
+        <p class="text-yellow-400 text-xs font-bold tracking-[4px] mb-3">INVEST IN YOURSELF</p>
+        <h2 class="heading text-4xl sm:text-5xl md:text-6xl font-bold">
+          MEMBERSHIP <span class="text-yellow-400">PLANS</span>
+        </h2>
+        <p class="text-gray-400 text-sm mt-4">Choose your commitment. Start your transformation.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+
+        <!-- SIX MONTHS -->
+        <div class="plan-card rounded-xl p-7 flex flex-col">
+
+          <div class="flex justify-between items-center gap-2">
+            <span class="text-gray-400 text-xs font-bold tracking-widest">01 / HALF YEAR</span>
+            <span class="bg-red-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full">LIMITED OFFER</span>
+          </div>
+
+          <h3 class="heading text-3xl font-bold mt-7">6 MONTHS PLAN</h3>
+
+          <div class="mt-5 flex items-end gap-2">
+            <span class="heading text-5xl text-yellow-400 font-bold">₹6,000</span>
+          </div>
+
+          <div class="mt-4 inline-block self-start bg-yellow-400/10 text-yellow-400 border border-yellow-400/30 px-3 py-2 rounded text-xs font-bold">
+            + 1 MONTH EXTRA FREE
+          </div>
+
+          <div class="border-t border-white/10 my-7"></div>
+
+          <ul class="space-y-4 text-sm text-gray-300 flex-grow">
+            <li>✓ Full gym floor access</li>
+            <li>✓ Cardio zone access</li>
+            <li>✓ Basic diet guidance</li>
+            <li>✓ Train at your own pace</li>
+          </ul>
+
+          <a href="#" onclick="joinPlan('6 Months Plan', '₹6,000'); return false;"
+             class="yellow-button text-center py-4 rounded-md mt-9 text-sm">
+            JOIN ON WHATSAPP →
+          </a>
+        </div>
+
+
+        <!-- YEARLY -->
+        <div class="plan-card popular rounded-xl p-7 flex flex-col relative md:-translate-y-3">
+
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-black text-[10px] font-black tracking-widest px-5 py-2 rounded-full whitespace-nowrap">
+            ★ MOST POPULAR
+          </div>
+
+          <div class="flex justify-between items-center gap-2 mt-3">
+            <span class="text-yellow-400 text-xs font-bold tracking-widest">02 / FULL YEAR</span>
+            <span class="bg-red-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full">BEST VALUE</span>
+          </div>
+
+          <h3 class="heading text-3xl font-bold mt-7">YEARLY MEMBERSHIP</h3>
+
+          <div class="mt-5 flex items-end gap-2">
+            <span class="heading text-5xl text-yellow-400 font-bold">₹9,000</span>
+          </div>
+
+          <div class="mt-4 inline-block self-start bg-yellow-400/10 text-yellow-400 border border-yellow-400/30 px-3 py-2 rounded text-xs font-bold">
+            + 2 MONTHS EXTRA FREE
+          </div>
+
+          <div class="border-t border-white/10 my-7"></div>
+
+          <ul class="space-y-4 text-sm text-gray-300 flex-grow">
+            <li>✓ Full gym access</li>
+            <li>✓ Personalized workout chart</li>
+            <li>✓ Priority trainer support</li>
+            <li>✓ Cardio zone access</li>
+            <li>✓ Basic diet guidance</li>
+          </ul>
+
+          <a href="#" onclick="joinPlan('Yearly Membership', '₹9,000'); return false;"
+             class="yellow-button text-center py-4 rounded-md mt-9 text-sm">
+            JOIN ON WHATSAPP →
+          </a>
+        </div>
+
+
+        <!-- COUPLE -->
+        <div class="plan-card rounded-xl p-7 flex flex-col">
+
+          <div class="flex justify-between items-center gap-2">
+            <span class="text-gray-400 text-xs font-bold tracking-widest">03 / TWO MEMBERS</span>
+            <span class="bg-red-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full">SPECIAL OFFER</span>
+          </div>
+
+          <h3 class="heading text-3xl font-bold mt-7">COUPLE YEARLY PLAN</h3>
+
+          <div class="mt-5 flex items-end gap-2">
+            <span class="heading text-5xl text-yellow-400 font-bold">₹16,000</span>
+          </div>
+
+          <div class="mt-4 inline-block self-start bg-yellow-400/10 text-yellow-400 border border-yellow-400/30 px-3 py-2 rounded text-xs font-bold">
+            + 1 MONTH EXTRA FREE
+          </div>
+
+          <div class="border-t border-white/10 my-7"></div>
+
+          <ul class="space-y-4 text-sm text-gray-300 flex-grow">
+            <li>✓ Annual access for 2 members</li>
+            <li>✓ Full gym floor access</li>
+            <li>✓ Cardio zone access</li>
+            <li>✓ Shared transformation tracking</li>
+          </ul>
+
+          <a href="#" onclick="joinPlan('Couple Yearly Plan', '₹16,000'); return false;"
+             class="yellow-button text-center py-4 rounded-md mt-9 text-sm">
+            JOIN ON WHATSAPP →
+          </a>
+        </div>
+
+      </div>
+
+      <p class="text-center text-gray-500 text-xs mt-8">
+        Contact the gym to confirm membership terms, availability and applicable offers.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- IMAGE BREAK -->
+  <section class="section-image min-h-[330px] flex items-center justify-center text-center px-5">
+    <div>
+      <p class="text-yellow-400 font-bold tracking-[5px] text-xs mb-5">YOUR ONLY COMPETITION</p>
+      <h2 class="heading text-5xl sm:text-6xl md:text-7xl font-bold">
+        IS WHO YOU WERE <span class="text-yellow-400">YESTERDAY.</span>
+      </h2>
+      <p class="text-gray-300 text-sm mt-5">Show up. Put in the work. Earn your results.</p>
+    </div>
+  </section>
+
+
+  <!-- BMI CALCULATOR -->
+  <section id="calculator" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14">
+        <div class="yellow-line mx-auto mb-5"></div>
+        <p class="text-yellow-400 text-xs font-bold tracking-[4px] mb-3">KNOW YOUR NUMBERS</p>
+        <h2 class="heading text-4xl sm:text-5xl md:text-6xl font-bold">
+          BMI & CALORIE <span class="text-yellow-400">CALCULATOR</span>
+        </h2>
+        <p class="text-gray-400 text-sm mt-4">Get an approximate starting point for your fitness journey.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- INPUTS -->
+        <div class="bg-[#141417] border border-white/10 p-6 sm:p-9 rounded-xl">
+
+          <h3 class="heading text-2xl mb-7">YOUR DETAILS</h3>
+
+          <form id="bmiForm" class="space-y-5">
+
+            <div>
+              <label for="height" class="block text-xs text-gray-400 mb-2">HEIGHT (CM)</label>
+              <input id="height" type="number" min="100" max="250" step="0.1"
+                placeholder="e.g. 175" class="input-field" required>
+            </div>
+
+            <div>
+              <label for="weight" class="block text-xs text-gray-400 mb-2">WEIGHT (KG)</label>
+              <input id="weight" type="number" min="25" max="300" step="0.1"
+                placeholder="e.g. 70" class="input-field" required>
+            </div>
+
+            <div>
+              <label for="age" class="block text-xs text-gray-400 mb-2">AGE (YEARS)</label>
+              <input id="age" type="number" min="18" max="100"
+                placeholder="e.g. 22" class="input-field" required>
+            </div>
+
+            <div>
+              <label for="goal" class="block text-xs text-gray-400 mb-2">YOUR FITNESS GOAL</label>
+              <select id="goal" class="input-field" required>
+                <option value="loss">Fat Loss</option>
+                <option value="gain">Muscle Gain</option>
+                <option value="maintain">Maintenance</option>
+              </select>
+            </div>
+
+            <button type="submit" class="yellow-button w-full py-4 rounded-md mt-3">
+              CALCULATE MY TARGET →
+            </button>
+
+          </form>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="bg-[#141417] border border-white/10 p-6 sm:p-9 rounded-xl flex flex-col justify-center">
+
+          <h3 class="heading text-2xl mb-7">YOUR RESULTS</h3>
+
+          <div id="emptyResult" class="text-center py-14">
+            <div class="text-5xl mb-5">⚡</div>
+            <p class="heading text-2xl text-gray-300">READY TO LEVEL UP?</p>
+            <p class="text-gray-500 text-sm mt-3">Enter your details to see your estimated fitness targets.</p>
+          </div>
+
+          <div id="calculatorResult" class="calculator-result">
+
+            <div class="grid grid-cols-2 gap-4">
+
+              <div class="bg-black/40 p-5 rounded-lg">
+                <p class="text-xs text-gray-400">YOUR BMI</p>
+                <p id="bmiValue" class="heading text-4xl text-yellow-400 mt-2">--</p>
+                <p id="bmiCategory" class="text-xs mt-2 text-gray-300">--</p>
+              </div>
+
+              <div class="bg-black/40 p-5 rounded-lg">
+                <p class="text-xs text-gray-400">DAILY CALORIES</p>
+                <p id="calorieValue" class="heading text-4xl text-yellow-400 mt-2">--</p>
+                <p class="text-xs mt-2 text-gray-300">Estimated kcal/day</p>
+              </div>
+
+              <div class="bg-black/40 p-5 rounded-lg col-span-2">
+                <p class="text-xs text-gray-400">DAILY PROTEIN TARGET</p>
+                <p id="proteinValue" class="heading text-4xl text-yellow-400 mt-2">--</p>
+                <p class="text-xs mt-2 text-gray-300">Approximate grams per day</p>
+              </div>
+
+            </div>
+
+            <div class="mt-6 bg-yellow-400/10 border border-yellow-400/20 p-4 rounded-lg">
+              <p class="text-yellow-400 text-xs font-bold mb-2">YOUR NEXT MOVE</p>
+              <p id="goalMessage" class="text-sm text-gray-300 leading-6"></p>
+            </div>
+
+            <button type="button" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})"
+              class="yellow-button w-full py-4 rounded-md mt-6">
+              GET COACHING AT THE GARAGE →
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <p class="text-center text-gray-500 text-xs mt-6 leading-6">
+        Estimates only. BMI is a screening measure, not a diagnosis. Calorie and protein needs vary with sex, activity, health and training intensity. The calculator uses an approximate activity assumption and is intended for adults.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- WHY US -->
+  <section class="py-24 px-5 bg-[#0E0E11]">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-14">
+        <div class="yellow-line mx-auto mb-5"></div>
+        <p class="text-yellow-400 text-xs font-bold tracking-[4px] mb-3">MORE THAN JUST A GYM</p>
+        <h2 class="heading text-4xl sm:text-5xl md:text-6xl font-bold">
+          WHY TRAIN AT <span class="text-yellow-400">THE GARAGE?</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="feature-card p-8 rounded-xl">
+          <div class="text-4xl mb-6">🏋️</div>
+          <h3 class="heading text-2xl font-bold mb-4">PRO-GRADE EQUIPMENT</h3>
+          <p class="text-gray-400 text-sm leading-7">
+            Heavy-duty free weights, squat racks, and a dedicated cardio zone to support your training goals.
+          </p>
+          <div class="yellow-line mt-7"></div>
+        </div>
+
+        <div class="feature-card p-8 rounded-xl">
+          <div class="text-4xl mb-6">🔥</div>
+          <h3 class="heading text-2xl font-bold mb-4">DISCIPLINE & RESPECT</h3>
+          <p class="text-gray-400 text-sm leading-7">
+            A supportive, ego-free training environment led by founder Rahul Singh.
+            <a href="https://www.instagram.com/rahulsingh.54/" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline">@rahulsingh.54</a>
+          </p>
+          <div class="yellow-line mt-7"></div>
+        </div>
+
+        <div class="feature-card p-8 rounded-xl">
+          <div class="text-4xl mb-6">📍</div>
+          <h3 class="heading text-2xl font-bold mb-4">PRIME ZEROMILE LOCATION</h3>
+          <p class="text-gray-400 text-sm leading-7">
+            Conveniently located right in front of Kali Mandir, Zeromile Chowk, Bhagalpur.
+          </p>
+          <div class="yellow-line mt-7"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FREE TRIAL -->
+  <section id="trial" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+      <div>
+        <p class="text-yellow-400 text-xs font-bold tracking-[4px] mb-4">YOUR FIRST STEP STARTS HERE</p>
+
+        <h2 class="heading text-5xl sm:text-6xl md:text-7xl font-bold leading-tight">
+          YOUR FIRST<br>
+          <span class="text-yellow-400">3 DAYS.</span><br>
+          ON US.
+        </h2>
+
+        <p class="text-gray-400 text-sm leading-7 mt-6 max-w-md">
+          Experience the energy of The Fitness Garage before committing to a membership. Tell us a little about yourself and book your free 3-day trial.
+        </p>
+
+        <div class="mt-9 space-y-5">
+          <div class="flex gap-4 items-center">
+            <div class="w-10 h-10 bg-yellow-400/10 text-yellow-400 rounded-lg flex items-center justify-center">✓</div>
+            <p class="text-sm text-gray-300">Experience the gym environment</p>
+          </div>
+
+          <div class="flex gap-4 items-center">
+            <div class="w-10 h-10 bg-yellow-400/10 text-yellow-400 rounded-lg flex items-center justify-center">✓</div>
+            <p class="text-sm text-gray-300">Explore your fitness goals</p>
+          </div>
+
+          <div class="flex gap-4 items-center">
+            <div class="w-10 h-10 bg-yellow-400/10 text-yellow-400 rounded-lg flex items-center justify-center">✓</div>
+            <p class="text-sm text-gray-300">Talk to the gym team</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- FORM -->
+      <div class="bg-[#141417] border border-white/10 rounded-xl p-6 sm:p-9">
+
+        <div class="mb-8">
+          <span class="text-yellow-400 text-xs font-bold tracking-widest">FREE TRIAL PASS</span>
+          <h3 class="heading text-3xl mt-2">BOOK YOUR SPOT</h3>
+          <p class="text-gray-500 text-xs mt-2">Fill in your details to continue on WhatsApp.</p>
+        </div>
+
+        <form id="trialForm" class="space-y-5">
+
+          <div>
+            <label for="fullName" class="block text-xs text-gray-400 mb-2">FULL NAME</label>
+            <input type="text" id="fullName" class="input-field"
+              placeholder="Enter your name" maxlength="70" required>
+          </div>
+
+          <div>
+            <label for="trialAge" class="block text-xs text-gray-400 mb-2">AGE</label>
+            <input type="number" id="trialAge" class="input-field"
+              placeholder="Your age" min="18" max="100" required>
+          </div>
+
+          <div>
+            <label for="fitnessGoal" class="block text-xs text-gray-400 mb-2">FITNESS GOAL</label>
+            <select id="fitnessGoal" class="input-field" required>
+              <option value="">Select your goal</option>
+              <option value="Weight Loss">Weight Loss</option>
+              <option value="Muscle Gain">Muscle Gain</option>
+              <option value="General Fitness">General Fitness</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="timing" class="block text-xs text-gray-400 mb-2">PREFERRED TIMING</label>
+            <select id="timing" class="input-field" required>
+              <option value="">Select preferred timing</option>
+              <option value="Morning">Morning</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </div>
+
+          <button type="submit" class="yellow-button w-full py-4 rounded-md text-sm">
+            BOOK MY FREE TRIAL ON WHATSAPP →
+          </button>
+
+          <p class="text-center text-gray-500 text-[10px] leading-5">
+            You'll be redirected to WhatsApp to send your booking request. Your trial is subject to gym confirmation.
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- LOCATION & CONTACT -->
+  <section id="location" class="py-24 px-5 bg-[#0E0E11]">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-14">
+        <div class="yellow-line mx-auto mb-5"></div>
+        <p class="text-yellow-400 text-xs font-bold tracking-[4px] mb-3">COME TRAIN WITH US</p>
+        <h2 class="heading text-4xl sm:text-5xl md:text-6xl font-bold">
+          FIND <span class="text-yellow-400">THE GARAGE.</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- CONTACT DETAILS -->
+        <div class="bg-[#141417] border border-white/10 rounded-xl p-7 sm:p-10">
+
+          <div class="mb-9">
+            <p class="text-yellow-400 text-xs font-bold tracking-widest mb-3">OUR LOCATION</p>
+            <h3 class="heading text-3xl">THE FITNESS GARAGE</h3>
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+              Zeromile Chowk, In Front of Kali Mandir,<br>
+              Bhagalpur, Bihar, India.
+            </p>
+          </div>
+
+          <div class="border-t border-white/10 pt-7 space-y-7">
+
+            <div>
+              <p class="text-xs text-gray-500 mb-2">CALL / WHATSAPP</p>
+              <a href="tel:+919334267909" class="text-xl font-bold hover:text-yellow-400 transition">
+                +91 93342 67909
+              </a>
+              <div class="mt-3">
+                <a href="https://wa.me/919334267909" target="_blank" rel="noopener noreferrer"
+                   class="text-yellow-400 text-sm font-semibold hover:underline">
+                  Chat with us on WhatsApp →
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-2">INSTAGRAM</p>
+              <a href="https://www.instagram.com/thefitnessgarage_bgp/" target="_blank" rel="noopener noreferrer"
+                 class="text-lg font-bold hover:text-yellow-400 transition">
+                @thefitnessgarage_bgp ↗
+              </a>
+            </div>
+
+            <div>
+              <p class="text-xs text-gray-500 mb-2">FOUNDER</p>
+              <a href="https://www.instagram.com/rahulsingh.54/" target="_blank" rel="noopener noreferrer"
+                 class="text-lg font-bold hover:text-yellow-400 transition">
+                Rahul Singh ↗
+              </a>
+            </div>
+
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Zeromile+Chowk+Kali+Mandir+Bhagalpur+Bihar"
+             target="_blank" rel="noopener noreferrer"
+             class="yellow-button inline-block px-7 py-4 rounded-md mt-9 text-sm">
+            GET DIRECTIONS →
+          </a>
+
+        </div>
+
+        <!-- GOOGLE MAP -->
+        <div class="rounded-xl overflow-hidden border border-white/10 min-h-[350px] bg-[#141417]">
+          <iframe
+            title="The Fitness Garage location near Zeromile Chowk, Bhagalpur"
+            src="https://maps.google.com/maps?q=Zeromile%20Chowk%2C%20Bhagalpur%2C%20Bihar&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0; min-height:350px;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="py-20 px-5 text-center">
+    <p class="text-yellow-400 text-xs font-bold tracking-[5px] mb-4">THE TIME IS NOW</p>
+    <h2 class="heading text-5xl sm:text-6xl md:text-7xl font-bold">
+      STOP WAITING.<br>
+      <span class="text-yellow-400">START FORGING.</span>
+    </h2>
+    <p class="text-gray-400 text-sm mt-5 mb-9">Your transformation begins with one decision.</p>
+
+    <a href="#trial" class="yellow-button inline-block px-9 py-4 rounded-md text-sm">
+      CLAIM YOUR FREE TRIAL →
+    </a>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050506] border-t border-white/10 py-9 px-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <a href="#home" class="heading text-xl font-bold">
+        THE FITNESS <span class="text-yellow-400">GARAGE.</span>
+      </a>
+
+      <p class="text-gray-500 text-xs text-center">
+        © <span id="year"></span> The Fitness Garage, Bhagalpur. All rights reserved.
+      </p>
+
+      <a href="https://www.instagram.com/thefitnessgarage_bgp/"
+         target="_blank" rel="noopener noreferrer"
+         class="text-gray-400 text-sm hover:text-yellow-400">
+        Instagram ↗
+      </a>
+
+    </div>
+  </footer>
+
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/919334267909?text=Hello%20The%20Fitness%20Garage%2C%20I%20want%20to%20know%20more%20about%20membership."
+     target="_blank" rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Chat with The Fitness Garage on WhatsApp">
+
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.94c0 2.1.55 4.15 1.6 5.96L.05 24l6.25-1.64a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41ZM12.08 21.8h-.01c-1.8 0-3.57-.49-5.1-1.4l-.37-.22-3.72.98.99-3.63-.24-.37a9.84 9.84 0 0 1-1.51-5.22c0-5.49 4.47-9.95 9.97-9.95a9.9 9.9 0 0 1 7.05 2.92 9.9 9.9 0 0 1 2.92 7.05c0 5.49-4.47 9.95-9.96 9.95Zm5.47-7.45c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.79-1.69-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.06 1.03-1.06 2.51s1.08 2.91 1.23 3.11c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/>
+    </svg>
+
+  </a>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // WHATSAPP NUMBER
+    const WHATSAPP_NUMBER = "919334267909";
+
+    // OPEN WHATSAPP WITH A CUSTOM MESSAGE
+    function openWhatsApp(message) {
+      const url = "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+
+    // MEMBERSHIP PLAN BUTTONS
+    function joinPlan(plan, price) {
+      const message =
+        "Hello The Fitness Garage! 💪\n\n" +
+        "I am interested in joining the " + plan + ".\n" +
+        "Membership Price: " + price + "\n\n" +
+        "Please share the details and registration process.";
+
+      openWhatsApp(message);
+    }
+
+
+    // MOBILE NAVIGATION
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("active");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+
+    // BMI AND CALORIE CALCULATOR
+    document.getElementById("bmiForm").addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      const height = Number(document.getElementById("height").value);
+      const weight = Number(document.getElementById("weight").value);
+      const age = Number(document.getElementById("age").value);
+      const goal = document.getElementById("goal").value;
+
+      if (
+        !Number.isFinite(height) || !Number.isFinite(weight) ||
+        !Number.isFinite(age) ||
+        height < 100 || height > 250 ||
+        weight < 25 || weight > 300 ||
+        age < 18 || age > 100
+      ) {
+        alert("Please enter valid details. This calculator is intended for adults aged 18 and above.");
+        return;
+      }
+
+      const heightInMeters = height / 100;
+      const bmi = weight / (heightInMeters * heightInMeters);
+
+      let category;
+
+      if (bmi < 18.5) {
+        category = "Underweight";
+      } else if (bmi < 25) {
+        category = "Normal range";
+      } else if (bmi < 30) {
+        category = "Overweight";
+      } else {
+        category = "Obesity range";
+      }
+
+      // Approximate calorie estimate.
+      // Uses an assumed moderate activity level.
+      const baseCalories = Math.max(
+  1200,
+  (22 * weight + 2 * (30 - age)) * 1
+);
+      let calories = baseCalories * 1.5;
+
+      let proteinPerKg = 1.6;
+      let message = "";
+
+      if (goal === "loss") {
+        calories = calories - 300;
+        proteinPerKg = 1.8;
+        message = "A modest calorie deficit combined with resistance training can support fat loss while helping preserve muscle.";
+      }
+
+      if (goal === "gain") {
+        calories = calories + 250;
+        proteinPerKg = 1.8;
+        message = "A modest calorie surplus combined with progressive strength training can support muscle growth.";
+      }
+
+      if (goal === "maintain") {
+        message = "Focus on consistent workouts, adequate protein and balanced nutrition to support your current fitness level.";
+      }
+
+      const protein = weight * proteinPerKg;
+
+      document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+      document.getElementById("bmiCategory").textContent = category;
+      document.getElementById("calorieValue").textContent = Math.round(calories).toLocaleString("en-IN");
+      document.getElementById("proteinValue").textContent = Math.round(protein) + " g";
+      document.getElementById("goalMessage").textContent = message;
+
+      document.getElementById("emptyResult").style.display = "none";
+      document.getElementById("calculatorResult").classList.add("show");
+
+    });
+
+
+    // FREE TRIAL FORM
+    document.getElementById("trialForm").addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      const name = document.getElementById("fullName").value.trim();
+      const age = Number(document.getElementById("trialAge").value);
+      const goal = document.getElementById("fitnessGoal").value;
+      const timing = document.getElementById("timing").value;
+
+      if (
+        !name || name.length > 70 ||
+        !Number.isInteger(age) || age < 18 || age > 100 ||
+        !goal || !timing
+      ) {
+        alert("Please enter valid details. The trial form is intended for adults aged 18 and above.");
+        return;
+      }
+
+      const message =
+        "Hello The Fitness Garage! 💪\n\n" +
+        "I would like to book my FREE 3-DAY TRIAL PASS.\n\n" +
+        "👤 Name: " + name + "\n" +
+        "🎂 Age: " + age + "\n" +
+        "🎯 Fitness Goal: " + goal + "\n" +
+        "🕒 Preferred Timing: " + timing + "\n\n" +
+        "Please let me know the availability and next steps. Thank you!";
+
+      openWhatsApp(message);
+
+    });
+
+
+    // DYNAMIC COPYRIGHT YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
